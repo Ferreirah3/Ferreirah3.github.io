@@ -140,6 +140,9 @@ h3 { font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02e
 .ficha-nome p { font-size: 14px; font-weight: 600; color: var(--acento); }
 .ficha h3 { font-weight: 800; font-size: clamp(26px, 7vw, 32px); line-height: 1.05; letter-spacing: -0.03em; }
 .ficha dl { flex: 3 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 32px; font-size: 16px; }
+.ficha-foto { flex: 1 1 100%; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.ficha-foto img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%; border-radius: 16px; background: var(--linha-forte); }
+@media (max-width: 640px) { .ficha-foto img { aspect-ratio: 3 / 2; } }
 dt { font-size: 14px; font-weight: 600; color: var(--tinta); margin-bottom: 4px; }
 dd { margin: 0; color: var(--texto-2); }
 dd strong { font-weight: 700; color: var(--tinta); }
@@ -322,6 +325,7 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
           <div><dt>Papel</dt><dd>Na direção desde 2021. A liderar desde <strong>janeiro de 2025</strong>. O resto é história.</dd></div>
           <div><dt>Resultado</dt><dd><span class="grande">90+</span> projetos europeus<br><span class="grande">100+</span> iniciativas locais<br><span class="grande">5000+</span> pessoas envolvidas<br>em 16 anos de associação</dd></div>
         </dl>
+        <figure class="ficha-foto"><img src="img/planta-sao-jacinto-2026.jpg" alt="Grupo de participantes numa ação de plantação na mata de São Jacinto, com enxadas e vasos de plantas à frente" width="1440" height="960" loading="lazy"><figcaption>Planta São Jacinto, 28 de novembro de 2026</figcaption></figure>
       </article>
     </div>
   </div>
