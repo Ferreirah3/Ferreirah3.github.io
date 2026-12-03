@@ -1,103 +1,492 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Portefólio | Henrique Ferreira</title>
-    <link rel="stylesheet" href="CSS/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henrique Sousa Ferreira</title>
+<meta name="description" content="Henrique Sousa Ferreira (Henrique Ferreira), gestor de projetos de IT em Aveiro. Na direção da Agora Aveiro, organiza o TEDxAveiro e fundou a Fuckup Nights Aveiro.">
+<meta name="author" content="Henrique Sousa Ferreira">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Henrique Sousa Ferreira">
+<meta property="og:description" content="Construo projetos. Gestão de projetos de IT, Agora Aveiro, TEDxAveiro e Fuckup Nights Aveiro.">
+<meta property="og:locale" content="pt_PT">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Henrique Sousa Ferreira",
+  "alternateName": "Henrique Ferreira",
+  "jobTitle": "Gestor de projetos de IT",
+  "description": "Gestor de projetos de IT em Aveiro, certificado PMP. Na direção da Agora Aveiro, organizador do TEDxAveiro e fundador da Fuckup Nights Aveiro.",
+  "homeLocation": { "@type": "Place", "name": "Aveiro, Portugal" },
+  "knowsAbout": ["Gestão de projetos", "Transformação digital", "SaaS", "Associativismo", "Organização de eventos"],
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "Project Management Professional (PMP)",
+    "recognizedBy": { "@type": "Organization", "name": "Project Management Institute" }
+  },
+  "affiliation": [
+    { "@type": "Organization", "name": "Agora Aveiro", "url": "https://agoraaveiro.org" },
+    { "@type": "Organization", "name": "TEDxAveiro" },
+    { "@type": "Organization", "name": "Fuckup Nights Aveiro" }
+  ],
+  "sameAs": ["https://www.linkedin.com/in/henriquesferreira"]
+}
+</script>
+<style>
+/* Aspeto: limpo e moderno. Branco, cantos redondos, muito espaço e um só acento verde-petróleo.
+   Layout: coluna central de 1120px; título da secção à esquerda e conteúdo à direita em ecrãs largos. */
+:root {
+  --fundo: #FFFFFF;
+  --suave: #F3F7F5;
+  --tinta: #17201D;
+  --texto-2: #55605C;
+  --linha: #E0E7E4;
+  --linha-forte: #D3DDD9;
+  --acento: #0F6E56;
+  --acento-forte: #0A5644;
+  --acento-suave: #E1F5EE;
+  --noite: #12211D;
+  --noite-2: #1D332C;
+  --noite-texto: #C9D6D1;
+  --noite-suave: #8CA199;
+  --noite-linha: #2B4239;
+  --noite-acento: #5DCAA5;
+  --display: Manrope, "Helvetica Neue", Arial, sans-serif;
+  --corpo: Figtree, "Helvetica Neue", Arial, sans-serif;
+  --raio: 24px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font-family: var(--corpo); font-size: 18px; line-height: 1.6; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { color: var(--acento); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 6px; }
+.escuro :focus-visible { outline-color: var(--noite-acento); }
+img { max-width: 100%; }
+h2, h3, h4, p, ol, ul, dl, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h2, h3, h4, .display, .nome, .tit { font-family: var(--display); overflow-wrap: break-word; }
 
+.faixa { max-width: 1120px; margin: 0 auto; padding-inline: clamp(20px, 5vw, 48px); }
+.bloco { padding-block: clamp(56px, 8vw, 104px); }
+.claro { background: var(--suave); }
+
+/* topo */
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding-block: 20px; font-size: 15px; font-weight: 500; }
+.topo a { text-decoration: none; padding: 8px 0; }
+.topo nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; color: var(--texto-2); }
+.marca { font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
+.topo nav a.pilula { padding: 8px 16px; border-radius: 999px; background: var(--acento-suave); color: var(--acento-forte); }
+
+/* abertura */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 104px); }
+.hero-texto { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.hero h1 { margin: 0; font-family: var(--corpo); font-size: 15px; font-weight: 600; color: var(--acento); }
+.display { font-weight: 800; font-size: clamp(52px, 8.4vw, 104px); line-height: 0.98; letter-spacing: -0.04em; }
+.planos { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.02em; }
+.planos s { color: #A9B5B0; text-decoration-thickness: 0.08em; }
+.junto { white-space: nowrap; }
+.intro { max-width: 52ch; font-size: 19px; color: var(--texto-2); }
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; font-size: 16px; font-weight: 600; }
+.botao { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 1.5px solid var(--linha-forte); background: var(--fundo); color: var(--tinta); text-decoration: none; }
+.botao:hover { border-color: var(--acento); color: var(--acento-forte); }
+.botao.cheio { background: var(--acento); border-color: var(--acento); color: #FFFFFF; }
+.botao.cheio:hover { background: var(--acento-forte); border-color: var(--acento-forte); color: #FFFFFF; }
+.hero figure { flex: 0 1 380px; min-width: 0; max-width: 400px; display: flex; flex-direction: column; gap: 12px; }
+.hero img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 22%; border-radius: 32px; background: var(--acento-suave); }
+figcaption { font-size: 14px; color: var(--texto-2); }
+
+/* cabeçalho de secção */
+.duas { display: flex; flex-wrap: wrap; gap: 28px 64px; }
+.cabeca { flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px; }
+.corpo { flex: 999 1 560px; min-width: 0; }
+h2 { font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.sub, .nota { color: var(--texto-2); font-size: 17px; max-width: 34ch; }
+.nota { max-width: 44ch; }
+
+/* listas com linha fina */
+.linhas { border-bottom: 1px solid var(--linha); }
+.linhas > li { border-top: 1px solid var(--linha); }
+.claro .linhas, .claro .linhas > li { border-color: var(--linha-forte); }
+h3 { font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+
+/* o que faço: três cartões brancos */
+#faco .linhas { border: 0; display: grid; gap: 14px; }
+#faco .linhas > li { border: 0; background: var(--fundo); border-radius: var(--raio); padding: 24px 28px; }
+.item .t { display: flex; flex-direction: column; gap: 6px; }
+.item p { color: var(--texto-2); }
+
+/* fichas de projeto */
+.topo-seccao { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 48px; margin-bottom: 36px; }
+.fichas { display: grid; gap: 16px; }
+.ficha { border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: clamp(22px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 20px 48px; }
+.ficha-nome { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; }
+.ficha-nome p { font-size: 14px; font-weight: 600; color: var(--acento); }
+.ficha h3 { font-weight: 800; font-size: clamp(26px, 7vw, 32px); line-height: 1.05; letter-spacing: -0.03em; }
+.ficha dl { flex: 3 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 32px; font-size: 16px; }
+dt { font-size: 14px; font-weight: 600; color: var(--tinta); margin-bottom: 4px; }
+dd { margin: 0; color: var(--texto-2); }
+dd strong { font-weight: 700; color: var(--tinta); }
+.grande { font-family: var(--display); font-weight: 800; font-size: 30px; letter-spacing: -0.02em; color: var(--acento); }
+
+/* em palco */
+.palco > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 22px 0; }
+.palco .nome { font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
+.palco .anos { font-size: 15px; font-weight: 600; color: var(--acento-forte); background: var(--fundo); padding: 6px 14px; border-radius: 999px; }
+
+/* notícias e agenda */
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 15px; }
+.filtro { min-height: 42px; padding: 0 18px; border: 1.5px solid var(--linha-forte); border-radius: 999px; background: var(--fundo); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; }
+.filtro:hover { border-color: var(--acento); }
+.filtro[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: #FFFFFF; }
+#conta { margin-left: auto; color: var(--texto-2); }
+.noticias a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding: 22px 0; text-decoration: none; }
+.noticias a:hover .tit { color: var(--acento-forte); }
+.noticias .q { flex: 0 0 120px; font-size: 14px; font-weight: 600; color: var(--texto-2); }
+.noticias .c { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.noticias .tit { font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -0.015em; }
+.noticias .f { font-size: 15px; color: var(--texto-2); }
+.noticias .seta { color: var(--acento); font-weight: 600; }
+.etiqueta { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 999px; background: var(--acento-suave); color: var(--acento-forte); font-family: var(--corpo); font-weight: 600; font-size: 13px; letter-spacing: 0; vertical-align: 3px; }
+
+/* onde falhei: painel escuro de cantos redondos */
+.escuro { padding-inline: clamp(10px, 2vw, 24px); }
+.escuro .faixa { max-width: 1216px; background: var(--noite); color: #FFFFFF; border-radius: 36px; padding-block: clamp(40px, 6vw, 80px); display: flex; flex-direction: column; gap: 52px; }
+.escuro a:hover { color: var(--noite-acento); }
+.falhei-topo { display: flex; flex-direction: column; gap: 16px; }
+.falhei-topo h2 { font-size: clamp(38px, 6vw, 72px); line-height: 1; letter-spacing: -0.04em; max-width: 14ch; }
+.falhei-topo p { color: var(--noite-texto); max-width: 56ch; }
+.rolo { overflow-x: auto; }
+.gantt { min-width: 700px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--noite-suave); }
+.g-linha { display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: center; gap: 16px; min-height: 28px; }
+.g-cab { padding-bottom: 10px; border-bottom: 1px solid var(--noite-linha); min-height: 0; font-weight: 600; }
+.g-anos { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.g-pista { position: relative; height: 14px; border-radius: 999px; background: var(--noite-2); }
+.g-barra { position: absolute; left: var(--i); width: var(--w); top: 0; bottom: 0; border-radius: 999px; background: #56706A; }
+.curso > span { color: #FFFFFF; font-weight: 600; }
+.curso .g-barra { background: var(--noite-acento); }
+.legenda { display: flex; gap: 24px; padding-top: 10px; }
+.legenda i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; border-radius: 999px; vertical-align: -1px; background: #56706A; }
+.legenda .em i { background: var(--noite-acento); }
+.colunas { display: flex; flex-wrap: wrap; gap: 44px 56px; }
+.colunas > div { flex: 1 1 400px; min-width: 0; }
+.rotulo { margin-bottom: 14px; font-family: var(--corpo); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--noite-acento); }
+.percurso { border-bottom: 1px solid var(--noite-linha); }
+.percurso > li { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 18px 0; border-top: 1px solid var(--noite-linha); }
+.percurso .q { flex: 0 0 150px; font-size: 14px; color: var(--noite-suave); padding-top: 5px; }
+.percurso .t { flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px; }
+h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; }
+.percurso p { color: var(--noite-texto); font-size: 16px; }
+.rodape-nota { margin-top: 16px; font-size: 15px; color: var(--noite-suave); }
+.estudos { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0 36px; font-size: 16px; }
+.estudos li { padding: 14px 0; border-top: 1px solid var(--noite-linha); }
+.estudos strong { font-weight: 600; }
+.estudos span { color: var(--noite-texto); }
+
+/* escrita */
+.escrita .linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 32px; padding: 26px 0; text-decoration: none; }
+.escrita .texto { display: flex; flex-direction: column; gap: 6px; max-width: 52ch; }
+.escrita .tipo { font-size: 14px; font-weight: 600; color: var(--acento); }
+.escrita .nome { font-weight: 800; font-size: clamp(24px, 3vw, 30px); line-height: 1.1; letter-spacing: -0.025em; color: var(--tinta); }
+.escrita .desc { color: var(--texto-2); font-size: 17px; }
+.escrita .ir { font-size: 15px; font-weight: 600; color: var(--acento-forte); background: var(--acento-suave); padding: 8px 16px; border-radius: 999px; }
+.escrita .breve { color: var(--texto-2); background: var(--suave); }
+
+/* contacto */
+.contacto { background: var(--suave); padding-block: clamp(48px, 6vw, 80px) 28px; }
+.contacto .faixa { display: flex; flex-direction: column; gap: 44px; }
+.falar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 48px; }
+.falar h2 { font-size: clamp(40px, 6vw, 68px); line-height: 1; letter-spacing: -0.04em; }
+.ligacoes { display: flex; flex-wrap: wrap; gap: 28px 64px; font-size: 16px; }
+.ligacoes h3 { margin-bottom: 8px; font-family: var(--corpo); font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--texto-2); }
+.ligacoes ul { display: flex; flex-wrap: wrap; gap: 2px 24px; }
+.ligacoes a { display: inline-block; padding: 8px 0; font-weight: 500; }
+.fim { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 20px; border-top: 1px solid var(--linha-forte); font-size: 14px; color: var(--texto-2); }
+
+@media (max-width: 560px) {
+  .noticias .q, .percurso .q { flex-basis: 100%; padding-top: 0; }
+  #conta { margin-left: 0; flex-basis: 100%; }
+}
+</style>
 </head>
 <body>
-    <h1>Henrique Sousa Ferreira</h1>
 
-    <img src="https://media.licdn.com/dms/image/v2/D4D03AQHkgspzET2-FQ/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1684680181422?e=1759968000&v=beta&t=vh340coN5m3QetQ59498JWQLHtyh4og3WNomsjude_g" width="300" alt="Foto de Perfil">
+<header class="faixa topo">
+  <a class="marca" href="#topo">Henrique Sousa Ferreira</a>
+  <nav aria-label="Secções">
+    <a href="#faco">O que faço</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#palco">Em palco</a>
+    <a href="#noticias">Notícias</a>
+    <a href="#falhanco">Onde falhei</a>
+    <a href="#escrita">Escrita</a>
+    <!-- <a href="#servicos">Serviços</a> -->
+    <a class="pilula" href="#contacto">Contacto</a>
+  </nav>
+</header>
 
-    <img src="IMGs/escavadora.png" width="300"alt="Foto Escavadora">
+<main>
 
-    <p>Bem-vindo ao meu Portefólio!</p>
+<section id="topo" class="faixa hero">
+  <div class="hero-texto">
+    <h1>Henrique Sousa Ferreira, gestor de projetos</h1>
+    <p class="display">Construo<br>projetos.</p>
+    <p class="planos"><s>Plano A.</s> <s>Plano B.</s> <span class="junto">Plano C.</span></p>
+    <p class="intro">Faço gestão de projetos de IT, hoje numa SaaS de travel-tech. Fora do escritório ando pela Agora Aveiro, pelo TEDxAveiro e pela Fuckup Nights Aveiro. Aprendi mais com o que correu mal do que com o que correu bem, e não tenho vergonha de o dizer.</p>
+    <div class="botoes">
+      <a class="botao cheio" href="#projetos">Ver projetos</a>
+      <a class="botao" href="#noticias">Ver notícias</a>
+      <a class="botao" href="#falhanco">Ver onde falhei</a>
+    </div>
+  </div>
+</section>
 
-    <h2>Timeline</h2>
-
-    <ol>
-        <li>
-            <b>Jornada 1</b>
-        </li>
-        <li>
-            <i>Jornada 2</i>
-        </li>
-        <li>
-            <s>Jornada 3</s>
-        </li>
-        <li>
-            <u>Jornada 4</u>
-        </li>
-        <li>Jornada 5</li>
+<section id="faco" class="bloco claro" aria-labelledby="t-faco">
+  <div class="faixa duas">
+    <div class="cabeca">
+      <h2 id="t-faco">O que faço</h2>
+      <p class="sub">Três frentes, o mesmo trabalho: pegar numa ideia e pô-la de pé.</p>
+    </div>
+    <ol class="corpo linhas">
+      <li class="item"><div class="t"><h3>Projetos de IT e transformação digital</h3><p>Vários projetos em paralelo, da descoberta à entrega: implementações SaaS, processos, dados e equipas a andar com Scrum e Kanban.</p></div></li>
+      <li class="item"><div class="t"><h3>Impacto social em Aveiro</h3><p>Na direção da Agora Aveiro desde 2021: projetos europeus (Erasmus+ e Corpo Europeu de Solidariedade), plantações, limpezas da cidade e programas sobre democracia.</p></div></li>
+      <li class="item"><div class="t"><h3>Palcos</h3><p>Organizo o TEDxAveiro e fundei a Fuckup Nights Aveiro, onde se contam falhanços na primeira pessoa.</p></div></li>
     </ol>
-    <p>As minhas cores favoritas são: <span id="red"> vermelho</span> e <span id="blue">azul</span></p>
+  </div>
+</section>
 
-    <h2>Contactos</h2>
+<section id="projetos" class="bloco" aria-labelledby="t-projetos">
+  <div class="faixa">
+    <div class="topo-seccao">
+      <div>
+        <h2 id="t-projetos">Projetos</h2>
+      </div>
+      <p class="nota">Problema, papel, resultado. Os números são os que correram bem. Os outros estão mais abaixo.</p>
+    </div>
+    <div class="fichas">
+      <article class="ficha">
+        <div class="ficha-nome"><p>IT, 2023 a 2025</p><h3>Implementações SaaS</h3></div>
+        <dl>
+          <div><dt>Problema</dt><dd>Empresas com processos internos dispersos e ferramentas que não falavam entre si</dd></div>
+          <div><dt>Papel</dt><dd>Gestão de ponta a ponta na LOBA.cx, dos requisitos ao go-live, no ecossistema Zoho</dd></div>
+          <div><dt>Resultado</dt><dd><span class="grande">5+</span> plataformas SaaS implementadas</dd></div>
+        </dl>
+      </article>
+      <article class="ficha">
+        <div class="ficha-nome"><p>Eventos, desde 2021</p><h3>TEDxAveiro</h3></div>
+        <dl>
+          <div><dt>Problema</dt><dd>Dar palco às ideias de Aveiro, num evento com 16 anos de história</dd></div>
+          <div><dt>Papel</dt><dd>Parcerias e operações desde 2021; organização do evento e da equipa voluntária desde 2023</dd></div>
+          <div><dt>Resultado</dt><dd>Primeira edição organizada por mim: <strong>1 de junho de 2024</strong>. O resto é história.</dd></div>
+        </dl>
+      </article>
+      <article class="ficha">
+        <div class="ficha-nome"><p>Eventos, desde 2025</p><h3>Fuckup Nights Aveiro</h3></div>
+        <dl>
+          <div><dt>Problema</dt><dd>Falar de falhanço continua a ser tabu, sobretudo no trabalho</dd></div>
+          <div><dt>Papel</dt><dd>Conquistei a licença oficial e fundei o capítulo de Aveiro de um movimento presente em mais de 250 cidades</dd></div>
+          <div><dt>Resultado</dt><dd>Primeira edição a <strong>17 de dezembro de 2026</strong>. O resto ainda está por escrever.</dd></div>
+        </dl>
+      </article>
+      <article class="ficha">
+        <div class="ficha-nome"><p>Social, 16 anos de história</p><h3>Agora Aveiro</h3></div>
+        <dl>
+          <div><dt>Problema</dt><dd>Criar impacto social em Aveiro com projetos cívicos, educativos e ambientais</dd></div>
+          <div><dt>Papel</dt><dd>Na direção desde 2021. A liderar desde <strong>janeiro de 2025</strong>. O resto é história.</dd></div>
+          <div><dt>Resultado</dt><dd><span class="grande">90+</span> projetos europeus<br><span class="grande">100+</span> iniciativas locais<br><span class="grande">5000+</span> pessoas envolvidas<br>em 16 anos de associação</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <a href="https://www.linkedin.com/in/henriquesferreira/" target="_blank">LinkedIn</a>
+<section id="palco" class="bloco claro" aria-labelledby="t-palco">
+  <div class="faixa duas">
+    <div class="cabeca">
+      <h2 id="t-palco">Em palco</h2>
+      <p class="sub">Nem sempre estou nos bastidores. Às vezes também me dão o microfone, e já mo deram seis vezes.</p>
+    </div>
+    <ol class="corpo linhas palco">
+      <li><span class="nome">TEDxAveiro</span><span class="anos">2024, 2025, 2026</span></li>
+      <li><span class="nome">atualiza-te, Conferências de Marketing</span><span class="anos">2024, 2025</span></li>
+      <li><span class="nome">Lean Conference</span><span class="anos">2026</span></li>
+    </ol>
+  </div>
+</section>
 
-    <p>Também me podes contactar <a href="#contact-form">neste formulário</a></p>
+<section id="noticias" class="bloco" aria-labelledby="t-noticias">
+  <div class="faixa duas">
+    <div class="cabeca">
+      <h2 id="t-noticias">Notícias e agenda</h2>
+      <p class="sub">O que outros escreveram e o que vem a seguir. Cada linha leva à fonte, para não teres de acreditar em mim.</p>
+    </div>
+    <div class="corpo">
+      <div class="filtros" role="group" aria-label="Filtrar notícias">
+        <button class="filtro" id="f-tudo" type="button" data-filtro="tudo" aria-pressed="true">Tudo</button>
+        <button class="filtro" id="f-imprensa" type="button" data-filtro="imprensa" aria-pressed="false">Imprensa</button>
+        <button class="filtro" id="f-evento" type="button" data-filtro="evento" aria-pressed="false">Eventos</button>
+        <button class="filtro" id="f-palco" type="button" data-filtro="palco" aria-pressed="false">Palco</button>
+        <span id="conta" aria-live="polite">9 entradas</span>
+      </div>
+      <!-- NOTÍCIAS: para acrescentar uma entrada, copiar um <li> e colá-lo no topo da lista.
+           data-tipo: imprensa | evento | palco. Mais recente primeiro. Só entra o que tiver ligação pública. -->
+      <ol id="lista-noticias" class="linhas noticias">
+        <li data-tipo="evento"><a href="https://en.fuckupnights.com/events"><span class="q">17 dez 2026</span><span class="c"><span class="tit">Fuckup Nights Aveiro, vol. 1 <span class="etiqueta">A seguir</span></span><span class="f">Evento, 18h30, Aveiro. Na agenda oficial da Fuckup Nights</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="imprensa"><a href="https://www.diarioaveiro.pt/2026/09/21/agora-aveiro-junta-comunidade-no-combate-ao-lixo-e-as-beatas/"><span class="q">21 set 2026</span><span class="c"><span class="tit">Agora Aveiro junta comunidade no combate ao lixo e às beatas</span><span class="f">Imprensa, Diário de Aveiro</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="evento"><a href="https://www.ted.com/tedx/events/69516"><span class="q">23 mai 2026</span><span class="c"><span class="tit">TEDxAveiro 2026, Contradição</span><span class="f">Evento, Centro de Congressos de Aveiro. Página em ted.com</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="palco"><a href="https://www.jelaveiro.com/lean-conference-26"><span class="q">mai 2026</span><span class="c"><span class="tit">Lean Conference 26, workshop</span><span class="f">Palco, JELA, Universidade de Aveiro</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="evento"><a href="https://www.ted.com/tedx/events/68568"><span class="q">17 jan 2026</span><span class="c"><span class="tit">TEDxAveiro Salon</span><span class="f">Evento, Aveiro. Página em ted.com</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="imprensa"><a href="https://terranova.pt/podcast/conversas-da-manha/tedxaveiro-2025-henrique-ferreira"><span class="q">23 mai 2025</span><span class="c"><span class="tit">TEDxAveiro 2025, entrevista no Conversas da Manhã</span><span class="f">Imprensa, Rádio Terra Nova</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="imprensa"><a href="https://terranova.pt/noticias/sociedade/tedx-aveiro-descoberta-das-expetativas-de-cada-um"><span class="q">mai 2025</span><span class="c"><span class="tit">TEDx Aveiro à descoberta das expetativas de cada um</span><span class="f">Imprensa, Rádio Terra Nova</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="imprensa"><a href="https://aveiromag.pt/artigo?a=7452&amp;tedx-aveiro-e-a-obrigacao-de-trazer-algo-novo="><span class="q">mai 2025</span><span class="c"><span class="tit">TEDx Aveiro e a obrigação de trazer algo novo</span><span class="f">Imprensa, Aveiro Mag</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="imprensa"><a href="https://aveiromag.pt/2020/12/category/artigo?a=7292&amp;tedxaveiro-regressa-ao-palco-do-centro-de-congressos-24-de-maio="><span class="q">2025</span><span class="c"><span class="tit">TEDxAveiro regressa ao palco do Centro de Congressos a 24 de maio</span><span class="f">Imprensa, Aveiro Mag</span></span><span class="seta">→</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    
-    <h2>JS PLAY</h2>
+<section id="falhanco" class="bloco escuro" aria-labelledby="t-falhanco">
+  <div class="faixa">
+    <div class="falhei-topo">
+      <h2 id="t-falhanco">Sítios onde aprendi a falhar</h2>
+      <p>Do balcão de um bar à gestão de projetos de IT. Em todos estes sítios alguma coisa correu mal, e foi aí que aprendi mais. Os pormenores ficam para uma Fuckup Night.</p>
+    </div>
 
-    <button id="change-background">Muda a cor da página</button>
+    <div class="rolo" tabindex="0" role="group" aria-label="Percurso de 2018 a 2026, em barras">
+      <div class="gantt">
+        <div class="g-linha g-cab"><span>Percurso</span><div class="g-anos"><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+        <div class="g-linha"><span>Clube dos Galitos</span><div class="g-pista"><div class="g-barra" style="--i:7.41%;--w:17.59%"></div></div></div>
+        <div class="g-linha"><span>Vodafone</span><div class="g-pista"><div class="g-barra" style="--i:11.11%;--w:33.33%"></div></div></div>
+        <div class="g-linha"><span>RE/MAX Universal</span><div class="g-pista"><div class="g-barra" style="--i:44.44%;--w:6.48%"></div></div></div>
+        <div class="g-linha"><span>Macro Makers</span><div class="g-pista"><div class="g-barra" style="--i:50%;--w:12.04%"></div></div></div>
+        <div class="g-linha"><span>LOBA.cx</span><div class="g-pista"><div class="g-barra" style="--i:62.04%;--w:23.15%"></div></div></div>
+        <div class="g-linha curso"><span>iCliGo</span><div class="g-pista"><div class="g-barra" style="--i:87.04%;--w:12.04%"></div></div></div>
+        <div class="g-linha curso"><span>Agora Aveiro</span><div class="g-pista"><div class="g-barra" style="--i:33.33%;--w:65.74%"></div></div></div>
+        <div class="g-linha curso"><span>TEDxAveiro</span><div class="g-pista"><div class="g-barra" style="--i:38.89%;--w:60.19%"></div></div></div>
+        <div class="g-linha curso"><span>Fuckup Nights</span><div class="g-pista"><div class="g-barra" style="--i:85.19%;--w:13.89%"></div></div></div>
+        <div class="legenda"><span><i aria-hidden="true"></i> terminado</span><span class="em"><i aria-hidden="true"></i> em curso</span></div>
+      </div>
+    </div>
 
-    <p id="secret"></p>
+    <div class="colunas">
+      <div>
+        <h3 class="rotulo">Trabalho</h3>
+        <ol class="percurso">
+          <li><span class="q">nov 2025 a hoje</span><div class="t"><h4>iCliGo</h4><p>Gestão de projetos de IT numa SaaS de travel-tech B2B2C. Vários projetos em paralelo, business cases, avaliação de tecnologia e práticas de gestão de projetos.</p></div></li>
+          <li><span class="q">ago 2023 a ago 2025</span><div class="t"><h4>LOBA.cx</h4><p>Gestão de projetos de transformação digital, nacionais e internacionais: implementação de SaaS e integração de sistemas no ecossistema Zoho.</p></div></li>
+          <li><span class="q">jul 2022 a jul 2023</span><div class="t"><h4>Macro Makers</h4><p>Gestão de clientes com coordenação de projetos, a fazer a ponte entre clientes e equipas criativas e de produção.</p></div></li>
+          <li><span class="q">jan a jul 2022</span><div class="t"><h4>RE/MAX Universal</h4><p>Eventos corporativos e ativações de marca, geridos de ponta a ponta como projetos.</p></div></li>
+          <li><span class="q">2019 a 2021</span><div class="t"><h4>Vodafone</h4><p>Vendas em loja, contratos e pós-venda. Objetivos todos os meses e muita gente ao balcão.</p></div></li>
+          <li><span class="q">2018 a 2020</span><div class="t"><h4>Clube dos Galitos</h4><p>Bar em noites de evento. Onde se aprende a gerir filas antes de saber o que é Kanban.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="rotulo">Comunidade</h3>
+        <ol class="percurso">
+          <li><span class="q">2021 a hoje</span><div class="t"><h4>Agora Aveiro</h4><p>Na direção desde 2021, a liderar desde janeiro de 2025. Em 16 anos, a associação já fez mais de 90 projetos europeus e 100 iniciativas locais.</p></div></li>
+          <li><span class="q">2021 a hoje</span><div class="t"><h4>TEDxAveiro</h4><p>Parcerias e operações até 2023; desde então, a organização do evento inteiro. A primeira edição com a minha assinatura foi a 1 de junho de 2024.</p></div></li>
+          <li><span class="q">2025 a hoje</span><div class="t"><h4>Fuckup Nights Aveiro</h4><p>Trouxe o movimento para Aveiro, com licença oficial. Uma noite para contar o que correu mal, a primeira a 17 de dezembro de 2026.</p></div></li>
+        </ol>
+        <p class="rodape-nota">Antes e pelo meio: voluntariado na Universidade de Aveiro, nas conferências atualiza-te, na Sunset Hackatown, na FPF e na Animalife.</p>
+      </div>
+    </div>
 
-    <h2 class= "contact-form" id="contact-form">Contacta-me:</h2>
-    ....
-    ....
-    ....
-    ....
-    ....
-    <form>
-            Nome;
-            <input type="text" required>
-            <br>  
+    <div>
+      <h3 class="rotulo">E onde estudei a teoria</h3>
+      <ul class="estudos">
+        <li><strong>PMP</strong> <span>Project Management Institute, 2026</span></li>
+        <li><strong>Scrum Master e Kanban PM</strong> <span>International Scrum Institute, 2023</span></li>
+        <li><strong>Data Science e Business Analytics</strong> <span>EDIT., 2025</span></li>
+        <li><strong>Data Analyst</strong> <span>TecMinho, 2024</span></li>
+        <li><strong>Finanças e microMBA</strong> <span>Universidade de Aveiro</span></li>
+        <li><strong>Formador certificado</strong> <span>IEFP, 2021</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-            Email:
-            <input type="email" required>
-            <br>
+<section id="escrita" class="bloco" aria-labelledby="t-escrita">
+  <div class="faixa duas">
+    <div class="cabeca">
+      <h2 id="t-escrita">Escrita</h2>
+      <p class="sub">Notas de quem anda a construir coisas em Aveiro.</p>
+    </div>
+    <ul class="corpo linhas escrita">
+      <li><a class="linha" href="https://www.linkedin.com/in/henriquesferreira"><span class="texto"><span class="tipo">Rubrica semanal, às terças</span><span class="nome">Tens 2 minutos?</span><span class="desc">Uma talk do TEDxAveiro e a minha leitura dela. Dois minutos a ler, o vídeo fica à tua escolha.</span></span><span class="ir">No LinkedIn →</span></a></li>
+      <li><div class="linha"><span class="texto"><span class="tipo">Rubrica, associativismo</span><span class="nome">O privilégio de conhecer</span><span class="desc">Um projeto, uma associação ou uma pessoa que o associativismo me deu a conhecer. O que fazem, porque importa e o que aprendi com eles.</span></span><span class="ir breve">Em breve</span></div></li>
+      <li><div class="linha"><span class="texto"><span class="tipo">Reflexões</span><span class="nome">Notas e opinião</span><span class="desc">Sobre gerir projetos, liderar voluntários e falhar com método.</span></span><span class="ir breve">Em breve</span></div></li>
+    </ul>
+  </div>
+</section>
 
-            Assunto:
-            <input type="text"required>
-            <br>
+<!-- SERVIÇOS (desligado). Quando houver oferta definida, descomentar este bloco e a ligação "serviços" no menu.
+<section id="servicos" class="bloco claro" aria-labelledby="t-servicos">
+  <div class="faixa duas">
+    <div class="cabeca"><h2 id="t-servicos">Serviços</h2><p class="sub">O que faço para outros, e como.</p></div>
+    <ol class="corpo linhas">
+      <li class="item"><div class="t"><h3>Nome do serviço</h3><p>Para quem é, o que entrego e em quanto tempo.</p></div></li>
+    </ol>
+  </div>
+</section>
+     FORMULÁRIO DE CONTACTO (desligado): entra na secção de contacto, por baixo dos botões, quando houver email no domínio. -->
 
-            Mensagem:
-            <textarea rows="10">Preenche com vontade</textarea>
-            <br>
+</main>
 
-            <input type="submit" value="Enviar Email">
-    </form>
+<footer id="contacto" class="contacto">
+  <div class="faixa">
+    <div class="falar">
+      <h2>Vamos<br>falar?</h2>
+      <div class="botoes">
+        <a class="botao cheio" href="https://www.linkedin.com/in/henriquesferreira">Falar no LinkedIn</a>
+      </div>
+    </div>
+    <div class="ligacoes">
+      <div>
+        <h3>Redes</h3>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/henriquesferreira">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Onde ando</h3>
+        <ul>
+          <li><a href="https://agoraaveiro.org">Agora Aveiro</a></li>
+          <li><a href="https://www.ted.com/tedx/events/69516">TEDxAveiro</a></li>
+          <li><a href="https://en.fuckupnights.com/events">Fuckup Nights Aveiro</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fim">
+      <span>Henrique Sousa Ferreira, Aveiro</span>
+      <span>Última revisão: dezembro de 2026</span>
+    </div>
+  </div>
+</footer>
 
-
-    <br><br><br><br><br><br><br><br>
-
-    .....
-    <h2 class= "color-purple"> Rodapê</h2>
-    
-    ....
-    ....
-    ....
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-
-    <script src="JS/script.js"></script>
+<script>
+(function () {
+  var botoes = document.querySelectorAll('.filtro');
+  var itens = document.querySelectorAll('#lista-noticias > li');
+  var conta = document.getElementById('conta');
+  function aplicar(tipo) {
+    var n = 0;
+    itens.forEach(function (li) {
+      var visivel = tipo === 'tudo' || li.dataset.tipo === tipo;
+      li.hidden = !visivel;
+      if (visivel) n += 1;
+    });
+    botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filtro === tipo)); });
+    conta.textContent = n + (n === 1 ? ' entrada' : ' entradas');
+  }
+  botoes.forEach(function (b) { b.addEventListener('click', function () { aplicar(b.dataset.filtro); }); });
+  aplicar('tudo');
+})();
+</script>
 </body>
 </html>
-
