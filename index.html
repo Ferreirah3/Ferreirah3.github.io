@@ -149,6 +149,13 @@ dd strong { font-weight: 700; color: var(--tinta); }
 .palco > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; padding: 22px 0; }
 .palco .nome { font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
 .palco .anos { font-size: 15px; font-weight: 600; color: var(--acento-forte); background: var(--fundo); padding: 6px 14px; border-radius: 999px; }
+.galeria { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.galeria figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.galeria img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--raio); background: var(--linha-forte); }
+@media (max-width: 640px) {
+  .galeria { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+  .galeria > li { flex: 0 0 84%; scroll-snap-align: start; }
+}
 
 /* notícias e agenda */
 .filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 15px; }
@@ -333,6 +340,14 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
       <li><span class="nome">JENC, Aveiro Smart Business</span><span class="anos">2025</span></li>
       <li><span class="nome">ShiftE, Universidade de Aveiro</span><span class="anos">2026</span></li>
     </ol>
+  </div>
+  <div class="faixa">
+    <ul class="galeria" aria-label="Fotografias em palco">
+      <li><figure><img src="img/lean-conference-2026-palco.jpg" alt="Henrique Sousa Ferreira a falar em palco na Lean Conference, com um cartão do evento na mão" width="1252" height="834" loading="lazy"><figcaption>Lean Conference, 2026</figcaption></figure></li>
+      <li><figure><img src="img/shifte-2026-microfone.jpg" alt="Henrique Sousa Ferreira de microfone na mão, sentado em palco no ShiftE" width="1280" height="853" loading="lazy"><figcaption>ShiftE, Universidade de Aveiro, 2026</figcaption></figure></li>
+      <li><figure><img src="img/lean-conference-2026-painel.jpg" alt="Henrique Sousa Ferreira de pé em palco, ao lado de três convidados sentados, na Lean Conference" width="1252" height="834" loading="lazy"><figcaption>Lean Conference, 2026</figcaption></figure></li>
+      <li><figure><img src="img/shifte-2026-mesa-redonda.jpg" alt="Quatro pessoas sentadas em palco na mesa-redonda «Falhei. E agora?», no ShiftE" width="1280" height="853" loading="lazy"><figcaption>«Falhei. E agora?», mesa-redonda no ShiftE, 2026</figcaption></figure></li>
+    </ul>
   </div>
 </section>
 
