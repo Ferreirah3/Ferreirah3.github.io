@@ -134,7 +134,8 @@ h3 { font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02e
 
 /* fichas de projeto */
 .topo-seccao { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 48px; margin-bottom: 36px; }
-.fichas { display: grid; gap: 16px; }
+.fichas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ficha > * { min-width: 0; }
 .ficha { border: 1px solid var(--linha-forte); border-radius: var(--raio); padding: clamp(22px, 3vw, 32px); display: flex; flex-wrap: wrap; gap: 20px 48px; }
 .ficha-nome { flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px; }
 .ficha-nome p { font-size: 14px; font-weight: 600; color: var(--acento); }
@@ -143,8 +144,8 @@ h3 { font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02e
 .ficha-foto { flex: 1 1 100%; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .ficha-foto img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%; border-radius: 16px; background: var(--linha-forte); }
 @media (max-width: 640px) { .ficha-foto img { aspect-ratio: 3 / 2; } }
-.ficha .galeria { flex: 1 1 100%; margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-.ficha .galeria img { border-radius: 16px; }
+.ficha .galeria { flex: 1 1 100%; margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ficha .galeria img { border-radius: 16px; aspect-ratio: 16 / 10; }
 dt { font-size: 14px; font-weight: 600; color: var(--tinta); margin-bottom: 4px; }
 dd { margin: 0; color: var(--texto-2); }
 dd strong { font-weight: 700; color: var(--tinta); }
@@ -314,9 +315,11 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
         <figure class="ficha-foto"><img src="img/tedxaveiro-2025-publico.jpg" alt="Plateia cheia no TEDxAveiro 2025, iluminada a vermelho" width="1254" height="834" loading="lazy"><figcaption>TEDxAveiro 2025</figcaption></figure>
         <ul class="galeria" aria-label="TEDxAveiro ao longo dos anos">
           <li><figure><img src="img/tedxaveiro-2022-equipa.jpg" alt="Equipa do TEDxAveiro 2022 a saltar em palco no fim do evento" width="1254" height="834" loading="lazy"><figcaption>2022, voluntário</figcaption></figure></li>
-          <li><figure><img src="img/tedxaveiro-2023-voluntario.jpg" alt="Henrique Sousa Ferreira, de colete da equipa, ajoelhado junto às letras vermelhas do TEDx em 2023" width="1254" height="834" loading="lazy"><figcaption>2023, voluntário</figcaption></figure></li>
+          <li><figure><img src="img/tedxaveiro-2023-voluntario.jpg" alt="Henrique Sousa Ferreira, de colete da equipa, ajoelhado junto às letras vermelhas do TEDx em 2023" width="1254" height="834" loading="lazy" style="object-position:50% 12%"><figcaption>2023, voluntário</figcaption></figure></li>
           <li><figure><img src="img/tedxaveiro-2024-equipa.jpg" alt="Equipa do TEDxAveiro 2024 reunida em palco no fim do evento" width="1254" height="834" loading="lazy"><figcaption>2024, a primeira edição que organizei</figcaption></figure></li>
+          <li><figure><img src="img/tedxaveiro-salon-eatwise-2025.jpg" alt="Fotografia de grupo dos participantes do TEDxAveiro Salon EATWISE, à porta de um edifício com painéis de azulejo" width="1254" height="703" loading="lazy" style="object-position:70% 50%"><figcaption>Salon EATWISE, 2025</figcaption></figure></li>
           <li><figure><img src="img/tedxaveiro-salon-educacao-2026.jpg" alt="Conversa em roda no TEDxAveiro Salon sobre educação, com uma convidada a falar ao microfone" width="1254" height="834" loading="lazy"><figcaption>Salon Educação, 2026</figcaption></figure></li>
+          <li><figure><img src="img/tedxaveiro-salon-educacao-2026-grupo.jpg" alt="Fotografia de grupo do TEDxAveiro Salon Educação, com o X insuflável do TEDxAveiro à entrada" width="1254" height="834" loading="lazy"><figcaption>Salon Educação, 2026, fotografia de grupo</figcaption></figure></li>
         </ul>
       </article>
       <article class="ficha">
@@ -377,7 +380,7 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
         <button class="filtro" id="f-imprensa" type="button" data-filtro="imprensa" aria-pressed="false">Imprensa</button>
         <button class="filtro" id="f-evento" type="button" data-filtro="evento" aria-pressed="false">Eventos</button>
         <button class="filtro" id="f-palco" type="button" data-filtro="palco" aria-pressed="false">Palco</button>
-        <span id="conta" aria-live="polite">13 entradas</span>
+        <span id="conta" aria-live="polite">15 entradas</span>
       </div>
       <!-- NOTÍCIAS: para acrescentar uma entrada, copiar um <li> e colá-lo no topo da lista.
            data-tipo: imprensa | evento | palco. Mais recente primeiro. Só entra o que tiver ligação pública. -->
@@ -391,10 +394,12 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
         <li data-tipo="palco"><a href="https://www.jelaveiro.com/lean-conference-26"><span class="q">mai 2026</span><span class="c"><span class="tit">Lean Conference 26, workshop</span><span class="f">Palco, JELA, Universidade de Aveiro</span></span><span class="seta">→</span></a></li>
         <li data-tipo="palco"><a href="https://www.ua.pt/pt/noticias/4/97322"><span class="q">21 abr 2026</span><span class="c"><span class="tit">«O Cemitério das Startups», talk no ciclo STEP by STEP with…</span><span class="f">Palco, Universidade de Aveiro, com a JELA. Notícia em ua.pt</span></span><span class="seta">→</span></a></li>
         <li data-tipo="evento"><a href="https://www.ted.com/tedx/events/68568"><span class="q">17 jan 2026</span><span class="c"><span class="tit">TEDxAveiro Salon</span><span class="f">Evento, Aveiro. Página em ted.com</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="evento"><a href="https://www.linkedin.com/posts/henriquesferreira_no-passado-fim-de-semana-ocorreu-a-21%C2%AA-ugcPost-7354248531282407425-j2J0/"><span class="q">jul 2025</span><span class="c"><span class="tit">21.º ENAJ, em Guimarães, com a Agora Aveiro</span><span class="f">Evento, 750 jovens do movimento associativo. Publicação minha no LinkedIn</span></span><span class="seta">→</span></a></li>
         <li data-tipo="imprensa"><a href="https://terranova.pt/podcast/conversas-da-manha/tedxaveiro-2025-henrique-ferreira"><span class="q">23 mai 2025</span><span class="c"><span class="tit">TEDxAveiro 2025, entrevista no Conversas da Manhã</span><span class="f">Imprensa, Rádio Terra Nova</span></span><span class="seta">→</span></a></li>
         <li data-tipo="imprensa"><a href="https://terranova.pt/noticias/sociedade/tedx-aveiro-descoberta-das-expetativas-de-cada-um"><span class="q">mai 2025</span><span class="c"><span class="tit">TEDx Aveiro à descoberta das expetativas de cada um</span><span class="f">Imprensa, Rádio Terra Nova</span></span><span class="seta">→</span></a></li>
         <li data-tipo="imprensa"><a href="https://aveiromag.pt/artigo?a=7452&amp;tedx-aveiro-e-a-obrigacao-de-trazer-algo-novo="><span class="q">mai 2025</span><span class="c"><span class="tit">TEDx Aveiro e a obrigação de trazer algo novo</span><span class="f">Imprensa, Aveiro Mag</span></span><span class="seta">→</span></a></li>
         <li data-tipo="imprensa"><a href="https://aveiromag.pt/artigo?a=7292&amp;tedxaveiro-regressa-ao-palco-do-centro-de-congressos-24-de-maio="><span class="q">2025</span><span class="c"><span class="tit">TEDxAveiro regressa ao palco do Centro de Congressos a 24 de maio</span><span class="f">Imprensa, Aveiro Mag</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="palco"><a href="https://www.linkedin.com/posts/henriquesferreira_o-%C3%BAnico-lugar-onde-o-marketing-e-a-tecnologia-ugcPost-7312952082037202945-s-yF/"><span class="q">26 mar 2025</span><span class="c"><span class="tit">atualiza-te, 16.ª edição: dois dias a apresentar o evento</span><span class="f">Palco, Universidade de Aveiro. Publicação minha no LinkedIn</span></span><span class="seta">→</span></a></li>
       </ol>
     </div>
   </div>
