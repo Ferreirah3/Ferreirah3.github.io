@@ -143,6 +143,8 @@ h3 { font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: -0.02e
 .ficha-foto { flex: 1 1 100%; margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .ficha-foto img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 55%; border-radius: 16px; background: var(--linha-forte); }
 @media (max-width: 640px) { .ficha-foto img { aspect-ratio: 3 / 2; } }
+.ficha .galeria { flex: 1 1 100%; margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.ficha .galeria img { border-radius: 16px; }
 dt { font-size: 14px; font-weight: 600; color: var(--tinta); margin-bottom: 4px; }
 dd { margin: 0; color: var(--texto-2); }
 dd strong { font-weight: 700; color: var(--tinta); }
@@ -309,7 +311,13 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
           <div><dt>Papel</dt><dd>Parcerias e operações desde 2021; organização do evento e da equipa voluntária desde 2023</dd></div>
           <div><dt>Resultado</dt><dd>Primeira edição organizada por mim: <strong>1 de junho de 2024</strong>. O resto é história.</dd></div>
         </dl>
-        <figure class="ficha-foto"><img src="img/tedxaveiro-2025-sala.jpg" alt="Sala cheia no TEDxAveiro 2025, com uma oradora em palco e a plateia iluminada a vermelho" width="1240" height="834" loading="lazy"><figcaption>TEDxAveiro 2025</figcaption></figure>
+        <figure class="ficha-foto"><img src="img/tedxaveiro-2025-publico.jpg" alt="Plateia cheia no TEDxAveiro 2025, iluminada a vermelho" width="1254" height="834" loading="lazy"><figcaption>TEDxAveiro 2025</figcaption></figure>
+        <ul class="galeria" aria-label="TEDxAveiro ao longo dos anos">
+          <li><figure><img src="img/tedxaveiro-2022-equipa.jpg" alt="Equipa do TEDxAveiro 2022 a saltar em palco no fim do evento" width="1254" height="834" loading="lazy"><figcaption>2022, voluntário</figcaption></figure></li>
+          <li><figure><img src="img/tedxaveiro-2023-voluntario.jpg" alt="Henrique Sousa Ferreira, de colete da equipa, ajoelhado junto às letras vermelhas do TEDx em 2023" width="1254" height="834" loading="lazy"><figcaption>2023, voluntário</figcaption></figure></li>
+          <li><figure><img src="img/tedxaveiro-2024-equipa.jpg" alt="Equipa do TEDxAveiro 2024 reunida em palco no fim do evento" width="1254" height="834" loading="lazy"><figcaption>2024, a primeira edição que organizei</figcaption></figure></li>
+          <li><figure><img src="img/tedxaveiro-salon-educacao-2026.jpg" alt="Conversa em roda no TEDxAveiro Salon sobre educação, com uma convidada a falar ao microfone" width="1254" height="834" loading="lazy"><figcaption>Salon Educação, 2026</figcaption></figure></li>
+        </ul>
       </article>
       <article class="ficha">
         <div class="ficha-nome"><p>Eventos, desde 2025</p><h3>Fuckup Nights Aveiro</h3></div>
@@ -336,13 +344,14 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
   <div class="faixa duas">
     <div class="cabeca">
       <h2 id="t-palco">Em palco</h2>
-      <p class="sub">Nem sempre estou nos bastidores. Às vezes também me dão o microfone, e já mo deram oito vezes.</p>
+      <p class="sub">Nem sempre estou nos bastidores. Às vezes também me dão o microfone, e já mo deram nove vezes.</p>
     </div>
     <ol class="corpo linhas palco">
       <li><span class="nome">TEDxAveiro</span><span class="anos">2024, 2025, 2026</span></li>
       <li><span class="nome">atualiza-te, Conferências de Marketing</span><span class="anos">2024, 2025</span></li>
       <li><span class="nome">Lean Conference</span><span class="anos">2026</span></li>
       <li><span class="nome">JENC, Aveiro Smart Business</span><span class="anos">2025</span></li>
+      <li><span class="nome">STEP by STEP with…, Universidade de Aveiro</span><span class="anos">2026</span></li>
       <li><span class="nome">ShiftE, Universidade de Aveiro</span><span class="anos">2026</span></li>
     </ol>
   </div>
@@ -368,7 +377,7 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
         <button class="filtro" id="f-imprensa" type="button" data-filtro="imprensa" aria-pressed="false">Imprensa</button>
         <button class="filtro" id="f-evento" type="button" data-filtro="evento" aria-pressed="false">Eventos</button>
         <button class="filtro" id="f-palco" type="button" data-filtro="palco" aria-pressed="false">Palco</button>
-        <span id="conta" aria-live="polite">12 entradas</span>
+        <span id="conta" aria-live="polite">13 entradas</span>
       </div>
       <!-- NOTÍCIAS: para acrescentar uma entrada, copiar um <li> e colá-lo no topo da lista.
            data-tipo: imprensa | evento | palco. Mais recente primeiro. Só entra o que tiver ligação pública. -->
@@ -380,6 +389,7 @@ h4 { font-weight: 700; font-size: 21px; line-height: 1.2; letter-spacing: -0.015
         <li data-tipo="imprensa"><a href="https://www.diarioaveiro.pt/2026/05/24/tedx-confronta-publico-com-contradicoes-contemporaneas/"><span class="q">24 mai 2026</span><span class="c"><span class="tit">TEDx confronta público com «contradições» contemporâneas</span><span class="f">Imprensa, Diário de Aveiro</span></span><span class="seta">→</span></a></li>
         <li data-tipo="evento"><a href="https://www.ted.com/tedx/events/69516"><span class="q">23 mai 2026</span><span class="c"><span class="tit">TEDxAveiro 2026, Contradição</span><span class="f">Evento, Centro de Congressos de Aveiro. Página em ted.com</span></span><span class="seta">→</span></a></li>
         <li data-tipo="palco"><a href="https://www.jelaveiro.com/lean-conference-26"><span class="q">mai 2026</span><span class="c"><span class="tit">Lean Conference 26, workshop</span><span class="f">Palco, JELA, Universidade de Aveiro</span></span><span class="seta">→</span></a></li>
+        <li data-tipo="palco"><a href="https://www.ua.pt/pt/noticias/4/97322"><span class="q">21 abr 2026</span><span class="c"><span class="tit">«O Cemitério das Startups», talk no ciclo STEP by STEP with…</span><span class="f">Palco, Universidade de Aveiro, com a JELA. Notícia em ua.pt</span></span><span class="seta">→</span></a></li>
         <li data-tipo="evento"><a href="https://www.ted.com/tedx/events/68568"><span class="q">17 jan 2026</span><span class="c"><span class="tit">TEDxAveiro Salon</span><span class="f">Evento, Aveiro. Página em ted.com</span></span><span class="seta">→</span></a></li>
         <li data-tipo="imprensa"><a href="https://terranova.pt/podcast/conversas-da-manha/tedxaveiro-2025-henrique-ferreira"><span class="q">23 mai 2025</span><span class="c"><span class="tit">TEDxAveiro 2025, entrevista no Conversas da Manhã</span><span class="f">Imprensa, Rádio Terra Nova</span></span><span class="seta">→</span></a></li>
         <li data-tipo="imprensa"><a href="https://terranova.pt/noticias/sociedade/tedx-aveiro-descoberta-das-expetativas-de-cada-um"><span class="q">mai 2025</span><span class="c"><span class="tit">TEDx Aveiro à descoberta das expetativas de cada um</span><span class="f">Imprensa, Rádio Terra Nova</span></span><span class="seta">→</span></a></li>
